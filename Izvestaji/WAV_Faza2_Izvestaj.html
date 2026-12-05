@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<title>WAV – Faza 2 – Definisanje problema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 20mm 18mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Lato", "Calibri", "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    margin: 0;
+  }
+  .header {
+    display: flex; justify-content: space-between;
+    font-size: 9pt; color: #444;
+    padding-bottom: 8px; border-bottom: 1px solid #1a1a1a;
+  }
+  .header .right { text-align: right; }
+  .title { text-align: center; padding: 22px 0 16px; border-bottom: 1px solid #c8c8c8; margin-bottom: 14px; }
+  .title h1 { font-size: 30pt; font-weight: 900; margin: 0; letter-spacing: 0.5px; }
+  .title .sub { font-size: 11pt; color: #555; margin-top: 2px; }
+  .title .phase { font-size: 10pt; color: #777; margin-top: 6px; font-style: italic; }
+  h2 { font-size: 13pt; font-weight: 700; margin: 18px 0 6px; page-break-after: avoid; }
+  h3 { font-size: 11pt; font-weight: 700; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 4px 0 8px; text-align: justify; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; page-break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: auto; }
+  thead th {
+    background: #e6e6e6; text-align: left; font-weight: 700;
+    padding: 6px 8px; border-top: 1.2px solid #1a1a1a; border-bottom: 1.2px solid #1a1a1a;
+  }
+  tbody td { padding: 6px 8px; vertical-align: top; border-bottom: 1px solid #c8c8c8; }
+  tbody tr:last-child td { border-bottom: 1.2px solid #1a1a1a; }
+  tr { page-break-inside: avoid; }
+  td.id { font-weight: 700; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+  .mvp { background: #1a1a1a; color: #fff; }
+  .opt { background: #e6e6e6; color: #333; }
+  .fut { border: 1px solid #999; color: #555; }
+  .note { font-size: 9pt; font-style: italic; color: #555; text-align: justify; }
+  .note b { font-style: italic; }
+  .ai-block { border-left: 3px solid #1a1a1a; padding: 2px 0 2px 12px; margin: 10px 0; page-break-inside: avoid; }
+  .ai-block h3 { margin-top: 0; }
+  .ai-block dl { display: grid; grid-template-columns: 92px 1fr; gap: 2px 10px; margin: 4px 0 0; }
+  .ai-block dt { font-weight: 700; color: #333; }
+  .ai-block dd { margin: 0; text-align: justify; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two-col > div { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>Univerzitet u Nišu, Elektronski fakultet<br>Predmet: Inteligentni sistemi 2026/27</div>
+  <div class="right">Faza 2 projekta – Definisanje problema<br>Niš, 05.12.2026.</div>
+</div>
+
+<div class="title">
+  <h1>WAV</h1>
+  <div class="sub">Wi-Fi Activity Vision with Intelligent AI</div>
+  <div class="phase">Izveštaj sa definicijom funkcionalnosti sistema</div>
+</div>
+
+<h2>1. Uvod</h2>
+<p>
+  <b>WAV</b> je inteligentni sistem koji na osnovu Wi-Fi CSI (<i>Channel State Information</i>) signala
+  i modela veštačke inteligencije detektuje prisustvo ljudi u prostoru, procenjuje njihov broj i
+  određuje u kom delu prostorije (zoni) se nalaze, i to <b>bez upotrebe kamera</b>. Telo čoveka
+  utiče na prostiranje Wi-Fi signala (refleksija, apsorpcija, višestruke putanje), a te promene se vide
+  u CSI podacima koje beleže prijemnici. AI model na osnovu tih promena zaključuje šta se dešava u prostoriji.
+</p>
+<p>
+  U odnosu na inicijalnu fazu, za MVP je opseg suzen na <b>detekciju prisustva, brojanje ljudi i
+  zauzetost zona</b>. Prepoznavanje aktivnosti (hodanje, sedenje, ležanje i sl.) ostaje deo vizije sistema
+  i planirano je kao prvo proširenje, ako to vreme predviđeno za projekat dozvoli.
+</p>
+
+<h2>2. Ciljna grupa korisnika</h2>
+<p>
+  Glavna prednost sistema WAV je <b>privatnost</b>. Sistem ne snima sliku ni zvuk i ne obrađuje
+  biometrijske podatke, pa iz prikupljenih podataka nije moguće utvrditi identitet osobe.
+  Zato je primenljiv u prostorima gde kamere nisu dozvoljene ili nisu prihvatljive, a gde je ipak potrebno
+  znati da li su ljudi prisutni, koliko ih ima i gde se nalaze. Pored toga, Wi-Fi signal prolazi kroz zidove
+  i ne zavisi od osvetljenja, a hardver (ESP32 moduli) je jeftin i lako se postavlja.
+</p>
+
+<h3>2.1 Primarne ciljne grupe (MVP)</h3>
+<table>
+  <thead><tr><th style="width:22%">Segment</th><th style="width:39%">Problem / potreba</th><th>Šta WAV nudi</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="id">Korisnici pametnih kuća</td>
+      <td>Automatizacija (svetlo, grejanje, klima) zahteva pouzdanu informaciju o prisustvu; PIR senzori ne detektuju osobu koja miruje, a kamere u kući narušavaju privatnost.</td>
+      <td>Detekcija prisustva i zauzetosti zona po prostoriji, bez kamera, kao osnova za automatizaciju i uštedu energije.</td>
+    </tr>
+    <tr>
+      <td class="id">Bezbednost (detekcija upada)</td>
+      <td>Potrebno je saznati da je neko u objektu kada tamo ne bi trebalo da bude nikoga, bez video nadzora u privatnim prostorima.</td>
+      <td>Detekcija prisustva u praznom prostoru i prikaz događaja na dashboard-u; signal prolazi kroz zidove i radi u mraku.</td>
+    </tr>
+    <tr>
+      <td class="id">Kancelarije i poslovni objekti</td>
+      <td>Upravnici objekata žele da znaju koliko su prostorije i sale za sastanke stvarno iskorišćene, bez praćenja zaposlenih kamerama.</td>
+      <td>Brojanje ljudi, zauzetost prostorija i zona, istorija i statistika korišćenja prostora.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.2 Proširene ciljne grupe (nakon MVP-a)</h3>
+<ul>
+  <li><b>Teretane i fitnes centri</b> – informacija o gužvi u realnom vremenu i o tome da li je određena sprava (zona) slobodna.</li>
+  <li><b>Restorani i kafići</b> – informacija o tome koji stolovi su slobodni, za osoblje i za goste.</li>
+  <li><b>Ostali prostori osetljivi na privatnost</b> – svlačionice, toaleti, medicinske ustanove i sl., gde kamere nisu dozvoljene, a informacija o prisustvu i položaju ljudi je korisna.</li>
+</ul>
+
+<h2>3. Osnovne funkcionalnosti sistema</h2>
+<p>
+  Sistem se sastoji od tri dela: <b>senzorskih čvorova</b> (ESP32 moduli: jedan predajnik i više
+  prijemnika u prostoriji), <b>cloud backend-a</b> koji prima i obrađuje CSI podatke i pokreće AI modele,
+  i <b>web dashboard-a</b> za prikaz rezultata. Sistem nema korisničke naloge ni uloge; dashboard je
+  jedinstven prikaz za sve.
+</p>
+<table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:24%">Funkcionalnost</th><th>Opis</th><th style="width:11%">Prioritet</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="id">F1</td><td>Prikupljanje CSI podataka</td>
+      <td>ESP32 predajnik šalje Wi-Fi pakete, a više ESP32 prijemnika postavljenih u prostoriji beleži CSI (amplitudu i fazu po podnosiocima). Kao izvor signala se kasnije može koristiti i standardni kućni ruter.</td>
+      <td><span class="tag mvp">MVP</span></td>
+    </tr>
+    <tr>
+      <td class="id">F2</td><td>Slanje podataka na cloud</td>
+      <td>Prijemnici kontinuirano šalju CSI podatke (sa oznakom vremena i ID-em senzora) na cloud backend preko mreže.</td>
+      <td><span class="tag mvp">MVP</span></td>
+    </tr>
+    <tr>
+      <td class="id">F3</td><td>Prijem, skladištenje i predobrada</td>
+      <td>Backend prima podatke, čuva ih, sinhronizuje tokove sa više prijemnika i vrši predobradu (filtriranje šuma, normalizacija, podela na vremenske prozore) pre prosleđivanja AI modelima.</td>
+      <td><span class="tag mvp">MVP</span></td>
+    </tr>
+    <tr>
+      <td class="id">F4</td><td>Prikaz stanja u realnom vremenu</td>
+      <td>Dashboard prikazuje tlocrt prostorije sa zonama obojenim prema stanju (slobodno / zauzeto), trenutni broj ljudi i informaciju da li je prostorija prazna. Prikaz se osvežava u skoro realnom vremenu.</td>
+      <td><span class="tag mvp">MVP</span></td>
+    </tr>
+    <tr>
+      <td class="id">F5</td><td>Istorija i statistika</td>
+      <td>Grafički prikaz zauzetosti prostorije i zona kroz vreme (po satu, danu), prosečan i maksimalan broj ljudi, periodi najveće zauzetosti.</td>
+      <td><span class="tag mvp">MVP</span></td>
+    </tr>
+    <tr>
+      <td class="id">F6</td><td>Konfiguracija prostorije i senzora</td>
+      <td>Definisanje prostorije i njenih zona na tlocrtu, registracija ESP32 senzora i njihovog položaja, prikaz statusa senzora (aktivan / neaktivan).</td>
+      <td><span class="tag opt">Poželjno</span></td>
+    </tr>
+    <tr>
+      <td class="id">F7</td><td>Prikaz događaja</td>
+      <td>Lista događaja na dashboard-u (npr. „detektovano prisustvo“, „prostorija ispražnjena“, „zona B zauzeta“) sa vremenom nastanka.</td>
+      <td><span class="tag opt">Poželjno</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. AI zasnovane funkcionalnosti</h2>
+<p>
+  AI deo sistema obrađuje CSI podatke grupisane u kratke vremenske prozore i za svaki prozor izračunava
+  stanje prostorije. Konkretni modeli, biblioteke i skupovi podataka biće izabrani i analizirani u
+  Fazi 3. Ovde su funkcionalnosti definisane preko ulaza, izlaza i opšteg pristupa.
+</p>
+
+<div class="ai-block">
+  <h3>AI1 – Detekcija prisustva <span class="tag mvp">MVP</span></h3>
+  <dl>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka (amplituda/faza po podnosiocima) sa svih prijemnika.</dd>
+    <dt>Izlaz</dt><dd>Da li u prostoriji ima ljudi (prisustvo / prazna prostorija), uz procenu pouzdanosti.</dd>
+    <dt>Pristup</dt><dd>Binarna klasifikacija. Model uči razliku između CSI obrazaca prazne prostorije i prostorije u kojoj se nalaze ljudi, uključujući i osobe koje miruju.</dd>
+  </dl>
+</div>
+
+<div class="ai-block">
+  <h3>AI2 – Brojanje ljudi <span class="tag mvp">MVP</span></h3>
+  <dl>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih prijemnika.</dd>
+    <dt>Izlaz</dt><dd>Procenjen broj ljudi u prostoriji (0, 1, 2, … do unapred definisanog maksimuma).</dd>
+    <dt>Pristup</dt><dd>Višeklasna klasifikacija ili regresija nad CSI prozorima. Maksimalan broj ljudi koji se pouzdano broji biće određen eksperimentalno.</dd>
+  </dl>
+</div>
+
+<div class="ai-block">
+  <h3>AI3 – Zauzetost zona <span class="tag mvp">MVP</span></h3>
+  <dl>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa više prijemnika postavljenih na različitim pozicijama u prostoriji.</dd>
+    <dt>Izlaz</dt><dd>Za svaku unapred definisanu zonu: slobodna ili zauzeta.</dd>
+    <dt>Pristup</dt><dd>Klasifikacija sa više labela (<i>multi-label</i>), jedna labela po zoni. Više prijemnika daje prostornu informaciju, jer osoba u različitim zonama različito utiče na signale ka pojedinim prijemnicima. Broj i gustina zona (koliko zona po prostoriji može pouzdano da se razlikuje) biće utvrđeni eksperimentalno, sa ciljem da ih bude što više.</dd>
+  </dl>
+</div>
+
+<div class="ai-block">
+  <h3>AI4 – Lokalizacija (x, y) <span class="tag fut">Napredni cilj</span></h3>
+  <dl>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih prijemnika.</dd>
+    <dt>Izlaz</dt><dd>Približne koordinate (x, y) osobe u prostoriji.</dd>
+    <dt>Pristup</dt><dd>Regresija koordinata. Ova funkcionalnost se uvodi samo ako se pokaže da je dovoljno precizna; u suprotnom, sistem ostaje na nivou zona (AI3).</dd>
+  </dl>
+</div>
+
+<div class="ai-block">
+  <h3>Pomoćna funkcionalnost – Kalibracija okruženja <span class="tag opt">Poželjno</span></h3>
+  <dl>
+    <dt>Opis</dt><dd>Snimanje referentnog stanja prazne prostorije (<i>baseline</i>) i prilagođavanje modela konkretnom prostoru, jer CSI zavisi od rasporeda nameštaja, zidova i položaja senzora. Time se smanjuje uticaj okruženja na tačnost modela.</dd>
+  </dl>
+</div>
+
+<h2>5. Nefunkcionalni zahtevi</h2>
+<ul>
+  <li><b>Privatnost</b> – sistem ne koristi kamere ni mikrofone; CSI podaci ne sadrže sliku niti podatke iz kojih se može utvrditi identitet osobe.</li>
+  <li><b>Rad u skoro realnom vremenu</b> – promena stanja treba da se pojavi na dashboard-u u roku od nekoliko sekundi (okvirni cilj 1–2 s).</li>
+  <li><b>Niska cena i jednostavna instalacija</b> – jeftini ESP32 moduli, bez posebne infrastrukture u prostoriji.</li>
+  <li><b>Pouzdanost</b> – stabilan rad pri različitim uslovima u prostoriji (osvetljenje, raspored ljudi), uz praćenje dostupnosti senzora.</li>
+  <li><b>Proširivost</b> – arhitektura (senzori → cloud → dashboard) omogućava kasnije dodavanje više prostorija, više zona i novih AI funkcionalnosti.</li>
+</ul>
+
+<h2>6. Scenariji korišćenja</h2>
+<ul>
+  <li><b>Sala za sastanke:</b> zaposleni otvara dashboard i vidi da je sala prazna, pa može odmah da je koristi; upravnik objekta na osnovu statistike vidi da je sala većinu vremena prazna ili da se koristi sa po dvoje ljudi.</li>
+  <li><b>Prazan stan:</b> vlasnik je na putu, a dashboard prikazuje događaj „detektovano prisustvo“ u dnevnoj sobi u trenutku kada tamo ne bi trebalo da bude nikoga.</li>
+  <li><b>Restoran / teretana (budući scenario):</b> konobar ili gost vidi koji stolovi su slobodni, odnosno član teretane proverava da li je gužva i da li je željena sprava slobodna, a da niko ne bude sniman kamerom.</li>
+</ul>
+
+<h2>7. Obim MVP-a i buduća proširenja</h2>
+<div class="two-col">
+  <div>
+    <h3>Obuhvaćeno MVP-om</h3>
+    <ul>
+      <li>Jedna prostorija: 1 ESP32 predajnik + više ESP32 prijemnika</li>
+      <li>Obrada i AI zaključivanje na cloud backend-u</li>
+      <li>Detekcija prisustva (AI1)</li>
+      <li>Brojanje ljudi (AI2)</li>
+      <li>Zauzetost zona (AI3)</li>
+      <li>Web dashboard: prikaz u realnom vremenu, istorija i statistika</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Planirana proširenja</h3>
+    <ul>
+      <li>Prepoznavanje aktivnosti (hodanje, sedenje, stajanje, ležanje) – prvo proširenje, ako vreme dozvoli</li>
+      <li>Detekcija pada</li>
+      <li>Precizna lokalizacija (x, y) (AI4)</li>
+      <li>Više prostorija i veći broj gušćih zona (teretane, restorani)</li>
+      <li>Upotreba standardnih kućnih rutera kao izvora signala</li>
+    </ul>
+  </div>
+</div>
+
+<p class="note">
+  <b>Napomena:</b> Izbor konkretnih tehnologija, biblioteka za AI i skupova podataka biće predmet Faze 3,
+  kada će ovaj izveštaj biti korigovan i dopunjen.
+</p>
+
+</body>
+</html>
