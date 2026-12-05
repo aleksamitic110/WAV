@@ -121,8 +121,8 @@
 
 <h2>3. Osnovne funkcionalnosti sistema</h2>
 <p>
-  Sistem se sastoji od tri dela: <b>senzorskih čvorova</b> (ESP32 moduli: jedan predajnik i više
-  prijemnika u prostoriji), <b>cloud backend-a</b> koji prima i obrađuje CSI podatke i pokreće AI modele,
+  Sistem se sastoji od tri dela: <b>senzorskih čvorova</b> (mreža ESP32 modula u prostoriji, od kojih je
+  svaki istovremeno predajnik i prijemnik), <b>cloud backend-a</b> koji prima i obrađuje CSI podatke i pokreće AI modele,
   i <b>web dashboard-a</b> za prikaz rezultata. Sistem nema korisničke naloge ni uloge; dashboard je
   jedinstven prikaz za sve.
 </p>
@@ -131,17 +131,17 @@
   <tbody>
     <tr>
       <td class="id">F1</td><td>Prikupljanje CSI podataka</td>
-      <td>ESP32 predajnik šalje Wi-Fi pakete, a više ESP32 prijemnika postavljenih u prostoriji beleži CSI (amplitudu i fazu po podnosiocima). Kao izvor signala se kasnije može koristiti i standardni kućni ruter.</td>
+      <td>Više ESP32 modula raspoređenih po prostoriji čini mrežu u kojoj je svaki modul istovremeno predajnik i prijemnik: svaki čvor šalje Wi-Fi pakete i beleži CSI (amplitudu i fazu po podnosiocima) paketa koje šalju ostali čvorovi. Tako se dobija veliki broj putanja signala (po jedna za svaki par čvorova), što daje više podataka i veću preciznost. Kao dodatni izvor signala se kasnije može koristiti i standardni kućni ruter.</td>
       <td><span class="tag mvp">MVP</span></td>
     </tr>
     <tr>
       <td class="id">F2</td><td>Slanje podataka na cloud</td>
-      <td>Prijemnici kontinuirano šalju CSI podatke (sa oznakom vremena i ID-em senzora) na cloud backend preko mreže.</td>
+      <td>ESP32 čvorovi kontinuirano šalju CSI podatke (sa oznakom vremena i ID-em predajnog i prijemnog čvora) na cloud backend preko mreže.</td>
       <td><span class="tag mvp">MVP</span></td>
     </tr>
     <tr>
       <td class="id">F3</td><td>Prijem, skladištenje i predobrada</td>
-      <td>Backend prima podatke, čuva ih, sinhronizuje tokove sa više prijemnika i vrši predobradu (filtriranje šuma, normalizacija, podela na vremenske prozore) pre prosleđivanja AI modelima.</td>
+      <td>Backend prima podatke, čuva ih, sinhronizuje tokove sa svih ESP32 čvorova i vrši predobradu (filtriranje šuma, normalizacija, podela na vremenske prozore) pre prosleđivanja AI modelima.</td>
       <td><span class="tag mvp">MVP</span></td>
     </tr>
     <tr>
@@ -177,7 +177,7 @@
 <div class="ai-block">
   <h3>AI1 – Detekcija prisustva <span class="tag mvp">MVP</span></h3>
   <dl>
-    <dt>Ulaz</dt><dd>Prozor CSI podataka (amplituda/faza po podnosiocima) sa svih prijemnika.</dd>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka (amplituda/faza po podnosiocima) sa svih veza između ESP32 čvorova.</dd>
     <dt>Izlaz</dt><dd>Da li u prostoriji ima ljudi (prisustvo / prazna prostorija), uz procenu pouzdanosti.</dd>
     <dt>Pristup</dt><dd>Binarna klasifikacija. Model uči razliku između CSI obrazaca prazne prostorije i prostorije u kojoj se nalaze ljudi, uključujući i osobe koje miruju.</dd>
   </dl>
@@ -186,7 +186,7 @@
 <div class="ai-block">
   <h3>AI2 – Brojanje ljudi <span class="tag mvp">MVP</span></h3>
   <dl>
-    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih prijemnika.</dd>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih veza između ESP32 čvorova.</dd>
     <dt>Izlaz</dt><dd>Procenjen broj ljudi u prostoriji (0, 1, 2, … do unapred definisanog maksimuma).</dd>
     <dt>Pristup</dt><dd>Višeklasna klasifikacija ili regresija nad CSI prozorima. Maksimalan broj ljudi koji se pouzdano broji biće određen eksperimentalno.</dd>
   </dl>
@@ -195,16 +195,16 @@
 <div class="ai-block">
   <h3>AI3 – Zauzetost zona <span class="tag mvp">MVP</span></h3>
   <dl>
-    <dt>Ulaz</dt><dd>Prozor CSI podataka sa više prijemnika postavljenih na različitim pozicijama u prostoriji.</dd>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih veza između ESP32 čvorova postavljenih na različitim pozicijama u prostoriji.</dd>
     <dt>Izlaz</dt><dd>Za svaku unapred definisanu zonu: slobodna ili zauzeta.</dd>
-    <dt>Pristup</dt><dd>Klasifikacija sa više labela (<i>multi-label</i>), jedna labela po zoni. Više prijemnika daje prostornu informaciju, jer osoba u različitim zonama različito utiče na signale ka pojedinim prijemnicima. Broj i gustina zona (koliko zona po prostoriji može pouzdano da se razlikuje) biće utvrđeni eksperimentalno, sa ciljem da ih bude što više.</dd>
+    <dt>Pristup</dt><dd>Klasifikacija sa više labela (<i>multi-label</i>), jedna labela po zoni. Mreža čvorova pokriva prostoriju putanjama signala iz različitih uglova i tako daje prostornu informaciju, jer osoba u različitim zonama različito utiče na signale između pojedinih parova čvorova. Broj i gustina zona (koliko zona po prostoriji može pouzdano da se razlikuje) biće utvrđeni eksperimentalno, sa ciljem da ih bude što više.</dd>
   </dl>
 </div>
 
 <div class="ai-block">
   <h3>AI4 – Lokalizacija (x, y) <span class="tag fut">Napredni cilj</span></h3>
   <dl>
-    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih prijemnika.</dd>
+    <dt>Ulaz</dt><dd>Prozor CSI podataka sa svih veza između ESP32 čvorova.</dd>
     <dt>Izlaz</dt><dd>Približne koordinate (x, y) osobe u prostoriji.</dd>
     <dt>Pristup</dt><dd>Regresija koordinata. Ova funkcionalnost se uvodi samo ako se pokaže da je dovoljno precizna; u suprotnom, sistem ostaje na nivou zona (AI3).</dd>
   </dl>
@@ -238,7 +238,7 @@
   <div>
     <h3>Obuhvaćeno MVP-om</h3>
     <ul>
-      <li>Jedna prostorija: 1 ESP32 predajnik + više ESP32 prijemnika</li>
+      <li>Jedna prostorija: mreža više ESP32 modula koji su istovremeno predajnici i prijemnici i međusobno komuniciraju, za što više i što preciznijih podataka</li>
       <li>Obrada i AI zaključivanje na cloud backend-u</li>
       <li>Detekcija prisustva (AI1)</li>
       <li>Brojanje ljudi (AI2)</li>
@@ -257,11 +257,6 @@
     </ul>
   </div>
 </div>
-
-<p class="note">
-  <b>Napomena:</b> Izbor konkretnih tehnologija, biblioteka za AI i skupova podataka biće predmet Faze 3,
-  kada će ovaj izveštaj biti korigovan i dopunjen.
-</p>
 
 </body>
 </html>
