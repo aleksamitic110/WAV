@@ -1,0 +1,54 @@
+WAV – Wi-Fi Activity Vision
+Faza 3 – Literatura i izvori
+
+Svim izvorima je pristupljeno 27.12.2026.
+
+
+SKUPOVI PODATAKA (licenca CC BY 4.0, pri upotrebi se navode autori)
+
+[1] K. Khamaisi, E. Azizi, B. Bastos Rodrigues, "More Links, Same Airtime: WiFi CSI
+    Recordings from an Office, a Residence and a Laboratory", Zenodo, 2026.
+    Podaci: https://doi.org/10.5281/zenodo.23574119
+    Kod i firmware (licenca MIT): https://github.com/sensing-group/more-links-same-airtime
+
+[2] K. Khamaisi, S. Sigg, B. Rodrigues, "OpenCSI: Self-Calibration Layer for
+    Heterogeneous Mesh Wireless Sensor Networks", IEEE LCN 2026.
+    Rad: https://arxiv.org/abs/2607.26665
+    Podaci: https://doi.org/10.5281/zenodo.19861032
+
+[3] S. Cochinescu, I. Moldovanu, A. Constantin, "Ghostline: a six-node Wi-Fi CSI motion
+    tracker with node-to-node Links. System description and a pilot evaluation", 2026.
+    Rad: https://arxiv.org/abs/2610.18764
+    Podaci: https://doi.org/10.5281/zenodo.23337813
+
+
+HARDVER I FIRMWARE
+
+[4] Espressif Systems, "Introduction to ESP-CSI Solution", ESP-Techpedia.
+    https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/esp-csi/esp-csi-solution.html
+
+[5] Espressif Systems, esp-csi, primeri i komponente za merenje CSI signala.
+    https://github.com/espressif/esp-csi
+
+[6] Espressif Systems, ESP-IDF Programming Guide v5.5, "Wi-Fi Channel State Information"
+    (ESP32-C3).
+    https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32c3/api-guides/wifi.html
+
+
+BIBLIOTEKE I ALATI
+
+[7]  SciPy – https://docs.scipy.org/doc/scipy/
+[8]  scikit-learn – https://scikit-learn.org/stable/
+[9]  LightGBM – https://lightgbm.readthedocs.io/en/stable/
+[10] PyTorch – https://pytorch.org/
+[11] ONNX Runtime – https://onnxruntime.ai/
+[12] ASP.NET Core – https://learn.microsoft.com/en-us/aspnet/core/
+[13] PostgreSQL – https://www.postgresql.org/
+[14] React – https://react.dev/
+
+
+PREGLEDANI PROJEKTI (nisu osnova sistema WAV)
+
+[15] RuView – https://github.com/ruvnet/RuView
+[16] wifi-densepose – https://github.com/davidakpele/wifi-densepose
+[17] Cognitum One – https://cognitum.one/

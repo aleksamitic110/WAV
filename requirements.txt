@@ -1,0 +1,31 @@
+# Python dependencies for the WAV local server and model training.
+# Requires Python 3.12 or newer. Install with:
+#   python -m pip install -r requirements.txt
+
+# CPU-only PyTorch builds (much smaller download; the models do not need a GPU).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Signal processing and data
+numpy~=2.5
+scipy~=1.18
+pandas~=3.1
+pyarrow~=27.0
+
+# Machine learning
+scikit-learn~=1.10
+lightgbm~=4.7
+torch~=2.16
+
+# Model export and inference
+onnx~=1.24
+onnxscript~=0.7
+skl2onnx~=1.21
+onnxmltools~=1.17
+onnxruntime~=1.32
+
+# Messaging with the cloud
+paho-mqtt~=2.2
+
+# Development
+pytest~=9.2
+ruff~=0.17
